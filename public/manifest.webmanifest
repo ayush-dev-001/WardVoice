@@ -1,0 +1,10 @@
+{
+  "name": "WardVoice",
+  "short_name": "WardVoice",
+  "description": "Voice-first night-shift notes and handover for resident doctors",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040506",
+  "theme_color": "#040506",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

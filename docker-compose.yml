@@ -1,0 +1,18 @@
+services:
+  wardvoice:
+    build: .
+    image: wardvoice:latest
+    container_name: wardvoice
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Optional. The app starts and works without it (browser speech engine).
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-}
+      - SARVAM_STT_MODE=${SARVAM_STT_MODE:-}
+      # Optional. Natural read-back voice. Without it, the browser voice is used.
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}
+      - ELEVENLABS_VOICE_ID=${ELEVENLABS_VOICE_ID:-}
+      - ELEVENLABS_MODEL=${ELEVENLABS_MODEL:-}
+    restart: unless-stopped

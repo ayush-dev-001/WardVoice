@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+*.log
+.vercel
+
+# Large media: the demo lives on YouTube
+*.mp4
+*.webm
+*.mov
+*.mp3
+video/raw/
+video/voiceover/
+video/titles/

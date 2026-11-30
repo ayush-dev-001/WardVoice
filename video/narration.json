@@ -1,0 +1,103 @@
+{
+  "note": "Narration for the final demo video. Each line starts 'off' seconds into video segment 'seg' and must fit in 'max' seconds. Generate with: node scripts/make-voiceover.mjs",
+  "segments": [
+    {
+      "id": "01-hook",
+      "max": 19.2,
+      "text": "Three A.M. in a government hospital ward. One resident covers thirty-plus patients, most of whom they have never met. Orders get scribbled on paper, or simply forgotten. And by morning, what happened at the bedside is lost. This is WardVoice.",
+      "seg": "00",
+      "off": 0.4
+    },
+    {
+      "id": "02-wristband",
+      "max": 10.6,
+      "text": "Tap the patient's wristband, N F C or QR, and the right patient opens. Then just hold the button and speak, in Hinglish, the way you'd tell a colleague.",
+      "seg": "01w",
+      "off": 0.23
+    },
+    {
+      "id": "03-readback",
+      "max": 7.9,
+      "text": "It understands Hinglish, splits one sentence into a medicine, a test and a timed review, and reads it back before saving.",
+      "seg": "02",
+      "off": 14.43
+    },
+    {
+      "id": "04-confirm",
+      "max": 4.8,
+      "text": "Confirmed by voice. No typing. Now, safety.",
+      "seg": "03",
+      "off": 1.93
+    },
+    {
+      "id": "05-dose",
+      "max": 8.3,
+      "text": "A tired slip: sixty-five hundred milligrams. Blocked. It's above the safe maximum dose, so it can never be saved.",
+      "seg": "05",
+      "off": 4.13
+    },
+    {
+      "id": "06-ask",
+      "max": 4.2,
+      "text": "Not sure of a drug name? It asks, instead of guessing.",
+      "seg": "06",
+      "off": 0.13
+    },
+    {
+      "id": "07-allergy",
+      "max": 5.3,
+      "text": "Amoxicillin. But this patient is allergic to penicillin. Blocked.",
+      "seg": "06",
+      "off": 6.63
+    },
+    {
+      "id": "08-wrong-patient",
+      "max": 5.7,
+      "text": "And stopping Lasix on a patient who isn't on Lasix triggers a wrong-patient warning.",
+      "seg": "07",
+      "off": 3.83
+    },
+    {
+      "id": "09-hindi",
+      "max": 3.9,
+      "text": "Hindi numbers work. And the family hears it in Hindi.",
+      "seg": "08",
+      "off": 8.23
+    },
+    {
+      "id": "10-remind",
+      "max": 13.6,
+      "text": "Every timed task, like repeat B P in one minute, goes on a due rail. When it's due, WardVoice speaks up and flashes an alert, so nothing is forgotten at three A.M.",
+      "seg": "09",
+      "off": 5.63
+    },
+    {
+      "id": "11-morning",
+      "max": 14.0,
+      "text": "In the morning, the resident reviews the night log and signs every note in one tap. WardVoice builds an I-PASS handover: severity, summary, pending tasks, and every safety catch from the night.",
+      "seg": "12",
+      "off": 0.13
+    },
+    {
+      "id": "12-whatsapp",
+      "max": 5.5,
+      "text": "One tap copies it as text, ready for the team's WhatsApp group.",
+      "seg": "14",
+      "off": 0.23
+    },
+    {
+      "id": "13-ask",
+      "max": 2.6,
+      "text": "The day team just asks.",
+      "seg": "15",
+      "off": 4.73
+    },
+    {
+      "id": "14-close",
+      "max": 5.8,
+      "text": "WardVoice. Speak it at the bedside. Hand it over by morning.",
+      "seg": "16",
+      "off": 0.13
+    }
+  ]
+}
