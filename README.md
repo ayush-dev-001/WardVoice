@@ -10,8 +10,8 @@ WardVoice turns that into a medicine order, two tasks and a vital sign. It check
 
 Built for **Build for Bharat (Scaler × Wispr Flow), Healthcare theme.**
 
-- **Demo video:** [YouTube link]
-- **Live app:** [Vercel link]
+- **Demo video:** https://youtu.be/sJOTOcQLJec
+- **Live app:** https://wardvoice-ten.vercel.app (open in Chrome or Edge, allow the microphone)
 - **Run locally:** `docker compose up --build` → http://localhost:3000 (no keys needed)
 
 ---

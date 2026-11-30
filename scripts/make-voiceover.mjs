@@ -28,15 +28,32 @@ const { segments } = JSON.parse(readFileSync(path.join(root, "video", "narration
 const outDir = path.join(root, "video", "voiceover");
 mkdirSync(outDir, { recursive: true });
 
-const only = process.argv[2]; // optional: regenerate a single segment, e.g. 04-safety
-for (const seg of segments) {
-  if (only && seg.id !== only) continue;
-  process.stdout.write(`Generating ${seg.id} ... `);
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(VOICE)}?output_format=mp3_44100_128`, {
+const only = process.argv[2]; // optional: regenerate a single segment, e.g. 04-confirm
+// Expressive, natural narration settings (lower stability = more human variation).
+const settings = { stability: 0.38, similarity_boost: 0.8, style: 0.4, use_speaker_boost: true };
+
+async function tts(text, model, prev, next) {
+  const body = { text, model_id: model, voice_settings: settings };
+  if (model !== "eleven_v3") { if (prev) body.previous_text = prev; if (next) body.next_text = next; }
+  return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(VOICE)}?output_format=mp3_44100_128`, {
     method: "POST",
     headers: { "xi-api-key": KEY, "Content-Type": "application/json", Accept: "audio/mpeg" },
-    body: JSON.stringify({ text: seg.text, model_id: MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75 } }),
+    body: JSON.stringify(body),
   });
+}
+
+let model = MODEL;
+for (let i = 0; i < segments.length; i++) {
+  const seg = segments[i];
+  if (only && seg.id !== only) continue;
+  process.stdout.write(`Generating ${seg.id} (${model}) ... `);
+  // previous/next text keeps the tone continuous across the 14 separate clips
+  let r = await tts(seg.text, model, segments[i - 1]?.text, segments[i + 1]?.text);
+  if (!r.ok && model !== "eleven_multilingual_v2") {
+    console.log(`\n  ${model} not available on this account (${r.status}); using eleven_multilingual_v2`);
+    model = "eleven_multilingual_v2";
+    r = await tts(seg.text, model, segments[i - 1]?.text, segments[i + 1]?.text);
+  }
   if (!r.ok) {
     const err = await r.text();
     console.error(`failed (${r.status}): ${err.slice(0, 300)}`);
